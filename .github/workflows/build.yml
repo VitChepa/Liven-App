@@ -17,14 +17,14 @@ jobs:
         include:
           - os: windows-latest
             artifact: LivenApp-Windows
-          - os: macos-14
+          - os: macos-15
             artifact: LivenApp-macOS-AppleSilicon
           - os: macos-15-intel
             artifact: LivenApp-macOS-Intel
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Зависимости
@@ -40,7 +40,7 @@ jobs:
       - name: Архив (macOS)
         if: runner.os == 'macOS'
         run: ditto -c -k --keepParent "dist/Liven App.app" ${{ matrix.artifact }}.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: ${{ matrix.artifact }}
           path: ${{ matrix.artifact }}.zip
